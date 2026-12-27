@@ -15,6 +15,13 @@ flowchart LR
   Server -- "stdout (untouched)" --> Proxy
   Proxy -- "stdout (JSON-RPC)" --> Host
   Proxy -. "stderr live logs + trace.jsonl" .-> Dev["Developer / CI Replay"]
+  Proxy -. "trace.jsonl" .-> Trace[("trace.jsonl")]
+  Trace --> Inspect["mcp-trace inspect"]
+  Trace --> Tail["mcp-trace tail"]
+  Trace --> Diff["mcp-trace diff"]
+  Trace --> Validate["mcp-trace validate"]
+  Trace --> Export["mcp-trace export"]
+  Trace --> Replay["mcp-trace replay"]
 ```
 
 ## Quick Start
